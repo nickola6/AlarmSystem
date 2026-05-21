@@ -2,11 +2,9 @@ using UnityEngine;
 
 public class Mover : MonoBehaviour
 {
-    private const string Horizontal = nameof(Horizontal);
-    private const string Vertical = nameof(Vertical);
-
+    [SerializeField] private InputReader _inputReader;
     [SerializeField] private float _rotateSpeed = 50f;
-    [SerializeField] private float _moveSpeed = 2;
+    [SerializeField] private float _moveSpeed = 2f;
 
     private void Update()
     {
@@ -16,14 +14,14 @@ public class Mover : MonoBehaviour
 
     private void Rotate()
     {
-        float rotation = Input.GetAxis(Horizontal);
-
+        float rotation = _inputReader.HorizontalDirection;
+        
         transform.Rotate(rotation * _rotateSpeed * Time.deltaTime * Vector3.up);
     }
 
     private void Move()
     {
-        float direction = Input.GetAxis(Vertical);
+        float direction = _inputReader.VerticalDirection;
         float distance = direction * _moveSpeed * Time.deltaTime;
 
         transform.Translate(distance * Vector3.forward);
